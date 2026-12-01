@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYSTEM FAILURE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050000;color:#ff2222;font-family:monospace}
+main{padding:14px;min-height:100vh;background:radial-gradient(#240000,#000)}
+h1{text-align:center;animation:blink 1s infinite;text-shadow:0 0 16px red}
+@keyframes blink{50%{opacity:.35}}
+.alert{border:1px solid #f22;background:#160000;text-align:center;padding:12px;box-shadow:0 0 12px #600}
+#log{height:40vh;overflow:hidden;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#time{text-align:center;font-size:22px;margin:12px}
+button{background:#200;color:#f33;border:1px solid #f33;padding:12px;margin:5px;font:inherit}
+.exit{position:fixed;bottom:10px;right:10px;background:#222;color:#bbb;border-color:#555}
+small{color:#666;display:block;text-align:center;margin-top:8px}
+</style>
+</head>
+<body><main id="main">
+<h1>⚠ SYSTEM FAILURE ⚠</h1>
+<div class="alert"><b>ВАШ ТЕЛЕФОН ВЗЛОМАН</b><br><br>Обнаружена неизвестная активность.<br>Система находится в аварийном режиме.</div>
+<div id="time"></div><div id="log"></div>
+<div class="alert">DEVICE STATUS: LOCKED (SIMULATION)<br>SECURITY: FAILED<br>BOOT: UNKNOWN<br>RECOVERY: ERROR</div>
+<p style="text-align:center;color:white">При перезагрузке ваш телефон утерян.<br>Введите код восстановления: [******]</p>
+<center><button onclick="add('recovery/check/ERROR')">ПРОВЕРИТЬ</button><button onclick="add('user/input/INVALID_CODE')">ВВЕСТИ КОД</button></center>
+<small>DEMO ONLY — НЕ БЛОКИРУЕТ И НЕ ИЗМЕНЯЕТ УСТРОЙСТВО</small>
+<button class="exit" onclick="stop()">ВЫХОД</button></main>
+<script>
+let active=true;const log=document.getElementById('log');
+const paths=['internet/s/ip/ChromeGoogle/0.8.39/','system/bin/android_core/7.2.1/','data/user/0/com.android.system/','kernel/root/access_denied/','wifi/remote_connection/','security/firewall/','storage/internal/memory/','device/boot/recovery/','android/data/system/cache/','system/network/unknown/','sys/process/observer/','memory/system_index/','android/security/scan/','device/system/serial/','data/system/config/'];
+function add(s){log.innerHTML+=s+'<br>';log.scrollTop=log.scrollHeight}
+function tick(){if(!active)return;let path=paths[Math.random()*paths.length|0],bytes=(Math.random()*99999999|0).toString(16).toUpperCase(),size=(Math.random()*9000+10|0)+' KB';add(path+bytes+'/ '+size)}
+setInterval(tick,130);setInterval(()=>document.getElementById('time').textContent=new Date().toLocaleTimeString(),1000);
+setTimeout(()=>{if(active){add('!!! SYSTEM COMPROMISED !!!');add('DEVICE STATUS: LOST');add('RECOVERY: BLOCKED')}},3500);
+function stop(){active=false;document.getElementById('main').innerHTML='<center><h1>SIMULATION STOPPED</h1><p>Это был фальшивый экран.</p><button onclick="location.reload()">ПЕРЕЗАПУСК</button></center>'}
+</script></main></body></html>
